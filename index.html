@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Piano – 60 Keys</title>
+
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Google Font -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Custom CSS (we’ll write this next) -->
+  <link rel="stylesheet" href="css/style.css" />
+
+</head>
+
+<body>
+  <nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="#">🎹 Virtual Piano</a>
+    </div>
+  </nav>
+  <button id="theme-toggle" class="theme-btn">🌙 Dark Mode</button>
+
+  
+
+  <main class="container-fluid text-center mt-4">
+    <h3 class="mb-3">Step 1 – HTML Structure (60 Keys)</h3>
+
+    <div id="note-display" class="text-center fw-bold fs-3 mb-3"></div>
+
+    <div id="song-menu">
+    <h3>🎵 Song Library</h3>
+
+    <div class="song">
+      <button class="song-title">Twinkle Twinkle Little Star</button>
+      <div class="song-content">
+        <p>C4 C4 G4 G4 A4 A4 G4<br>
+          F4 F4 E4 E4 D4 D4 C4</p>
+      </div>
+    </div>
+
+    <div class="song">
+      <button class="song-title">Happy Birthday</button>
+      <div class="song-content">
+        <p>C4 C4 D4 C4 F4 E4<br>
+          C4 C4 D4 C4 G4 F4</p>
+      </div>
+    </div>
+
+    <div class="song">
+      <button class="song-title">Ode to Joy</button>
+      <div class="song-content">
+        <p>E4 E4 F4 G4<br>
+          G4 F4 E4 D4<br>
+          C4 C4 D4 E4<br>
+          E4 D4 D4</p>
+      </div>
+    </div>
+
+    <div class="song">
+      <button class="song-title">Mary Had a Little Lamb</button>
+      <div class="song-content">
+        <p>E4 D4 C4 D4 E4 E4 E4<br>
+          D4 D4 D4 E4 G4 G4<br>
+          E4 D4 C4 D4 E4 E4 E4<br>
+          E4 D4 D4 E4 D4 C4</p>
+      </div>
+    </div>
+
+    <div class="song">
+      <button class="song-title">Jingle Bells</button>
+      <div class="song-content">
+        <p>E4 E4 E4<br>
+          E4 E4 E4<br>
+          E4 G4 C4 D4 E4<br>
+          F4 F4 F4 F4 F4 E4 E4<br>
+          E4 E4 D4 D4 E4 D4 G4</p>
+      </div>
+    </div>
+
+    <div class="song">
+      <button class="song-title">London Bridge</button>
+      <div class="song-content">
+        <p>E4 D4 C4 D4 E4<br>
+          E4 E4 E4<br>
+          D4 D4 D4 E4 G4<br>
+          E4 D4 C4 D4 E4</p>
+      </div>
+    </div>
+
+    <div class="song">
+    <button class="song-title">Frère Jacques</button>
+    <div class="song-content">
+      <p>C4 D4 E4 C4<br>
+        C4 D4 E4 C4<br>
+        E4 F4 G4<br>
+        E4 F4 G4<br>
+        G4 A4 G4 F4 E4 C4<br>
+        G4 A4 G4 F4 E4 C4</p>
+    </div>
+  </div>
+
+
+
+    <!-- Piano container -->
+    <section id="piano-container" class="mx-auto" aria-label="Virtual piano keyboard">
+      <div id="keyboard" class="d-flex justify-content-center">
+        <!-- ======== OCTAVE 3 ======== -->
+        <div class="white-wrapper">
+          <div class="white" data-note="C3"></div>
+          <div class="black" data-note="Cs3"></div>
+        </div>
+        <div class="white-wrapper">
+          <div class="white" data-note="D3"></div>
+          <div class="black" data-note="Ds3"></div>
+        </div>
+        <div class="white-wrapper">
+          <div class="white" data-note="E3"></div>
+        </div>
+        <div class="white-wrapper">
+          <div class="white" data-note="F3"></div>
+          <div class="black" data-note="Fs3"></div>
+        </div>
+        <div class="white-wrapper">
+          <div class="white" data-note="G3"></div>
+          <div class="black" data-note="Gs3"></div>
+        </div>
+        <div class="white-wrapper">
+          <div class="white" data-note="A3"></div>
+          <div class="black" data-note="As3"></div>
+        </div>
+        <div class="white-wrapper">
+          <div class="white" data-note="B3"></div>
+        </div>
+
+        <!-- ======== OCTAVE 4 ======== -->
+        <div class="white-wrapper">
+          <div class="white" data-note="C4"></div>
+          <div class="black" data-note="Cs4"></div>
+        </div>
+        <div class="white-wrapper">
+          <div class="white" data-note="D4"></div>
+          <div class="black" data-note="Ds4"></div>
+        </div>
+        <div class="white-wrapper">
+          <div class="white" data-note="E4"></div>
+        </div>
+        <div class="white-wrapper">
+          <div class="white" data-note="F4"></div>
+          <div class="black" data-note="Fs4"></div>
+        </div>
+        <div class="white-wrapper">
+          <div class="white" data-note="G4"></div>
+          <div class="black" data-note="Gs4"></div>
+        </div>
+        <div class="white-wrapper">
+          <div class="white" data-note="A4"></div>
+          <div class="black" data-note="As4"></div>
+        </div>
+        <div class="white-wrapper">
+          <div class="white" data-note="B4"></div>
+        </div>
+
+        <!-- ======== OCTAVE 5 ======== -->
+        <div class="white-wrapper">
+          <div class="white" data-note="C5"></div>
+          <div class="black" data-note="Cs5"></div>
+        </div>
+        <div class="white-wrapper">
+          <div class="white" data-note="D5"></div>
+          <div class="black" data-note="Ds5"></div>
+        </div>
+        <div class="white-wrapper">
+          <div class="white" data-note="E5"></div>
+        </div>
+        <div class="white-wrapper">
+          <div class="white" data-note="F5"></div>
+          <div class="black" data-note="Fs5"></div>
+        </div>
+        <div class="white-wrapper">
+          <div class="white" data-note="G5"></div>
+          <div class="black" data-note="Gs5"></div>
+        </div>
+        <div class="white-wrapper">
+          <div class="white" data-note="A5"></div>
+          <div class="black" data-note="As5"></div>
+        </div>
+        <div class="white-wrapper">
+          <div class="white" data-note="B5"></div>
+        </div>
+
+        <!-- ======== OCTAVE 6 ======== -->
+        <div class="white-wrapper">
+          <div class="white" data-note="C6"></div>
+          <div class="black" data-note="Cs6"></div>
+        </div>
+        <div class="white-wrapper">
+          <div class="white" data-note="D6"></div>
+          <div class="black" data-note="Ds6"></div>
+        </div>
+        <div class="white-wrapper">
+          <div class="white" data-note="E6"></div>
+        </div>
+        <div class="white-wrapper">
+          <div class="white" data-note="F6"></div>
+          <div class="black" data-note="Fs6"></div>
+        </div>
+        <div class="white-wrapper">
+          <div class="white" data-note="G6"></div>
+          <div class="black" data-note="Gs6"></div>
+        </div>
+        <div class="white-wrapper">
+          <div class="white" data-note="A6"></div>
+          <div class="black" data-note="As6"></div>
+        </div>
+        <div class="white-wrapper">
+          <div class="white" data-note="B6"></div>
+        </div>
+
+        <!-- ======== OCTAVE 7 ======== -->
+        <div class="white-wrapper">
+          <div class="white" data-note="C7"></div>
+          <div class="black" data-note="Cs7"></div>
+        </div>
+        <div class="white-wrapper">
+          <div class="white" data-note="D7"></div>
+          <div class="black" data-note="Ds7"></div>
+        </div>
+        <div class="white-wrapper">
+          <div class="white" data-note="E7"></div>
+        </div>
+        <div class="white-wrapper">
+          <div class="white" data-note="F7"></div>
+          <div class="black" data-note="Fs7"></div>
+        </div>
+        <div class="white-wrapper">
+          <div class="white" data-note="G7"></div>
+          <div class="black" data-note="Gs7"></div>
+        </div>
+        <div class="white-wrapper">
+          <div class="white" data-note="A7"></div>
+          <div class="black" data-note="As7"></div>
+        </div>
+        <div class="white-wrapper">
+          <div class="white" data-note="B7"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS (we’ll add later) -->
+  <script src="js/script.js" defer></script>
+</body>
+</html>

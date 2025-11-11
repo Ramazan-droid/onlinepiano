@@ -1,0 +1,285 @@
+/* =============== GLOBAL STYLES =============== */
+html, body {
+  height: 100%;
+}
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* 🎨 Light Mode */
+  --bg-color: #f5f5f5;
+  --text-color: #222;
+  --piano-bg: #222;
+  --white-key: #fff;
+  --white-key-border: #999;
+  --black-key: #000;
+  --key-shadow: rgba(0, 0, 0, 0.4);
+  --white-active: #ffd65b;
+  --black-active: #666;
+  --key-label-bg: rgba(255, 255, 255, 0.7);
+  --key-label-color: #333;
+}
+
+/* 🌙 Dark Mode Theme */
+body.dark-mode {
+  --bg-color: #111;
+  --text-color: #eee;
+  --piano-bg: #333;
+  --white-key: #ccc;
+  --white-key-border: #666;
+  --black-key: #111;
+  --key-shadow: rgba(0, 0, 0, 0.8);
+  --white-active: #ffb84d;
+  --black-active: #888;
+  --key-label-bg: rgba(0, 0, 0, 0.6);
+  --key-label-color: #fff;
+}
+
+/* =============== BODY =============== */
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+  transition: background 0.3s, color 0.3s;
+  overflow-x: hidden;
+}
+
+/* =============== THEME TOGGLE BUTTON =============== */
+.theme-btn {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #ddd;
+  color: #222;
+  font-weight: 600;
+  transition: background 0.3s, color 0.3s, transform 0.2s;
+  z-index: 2000;
+}
+
+.theme-btn:hover {
+  transform: scale(1.05);
+}
+
+body.dark-mode .theme-btn {
+  background: #333;
+  color: #fff;
+}
+
+/* =============== PIANO CONTAINER =============== */
+#piano-container {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--piano-bg);
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.5);
+  padding: 20px 10px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  z-index: 1000;
+  transition: background 0.3s;
+}
+
+/* =============== KEYBOARD LAYOUT =============== */
+#keyboard {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 260px;
+  overflow: hidden;
+}
+
+/* =============== KEY SIZE VARIABLES =============== */
+:root {
+  --white-key-width: 40px;
+  --white-key-height: 240px;
+  --black-key-width: 24px;
+  --black-key-height: 140px;
+}
+
+/* =============== WHITE KEYS =============== */
+.white-wrapper {
+  position: relative;
+  display: inline-block;
+  width: var(--white-key-width);
+  height: var(--white-key-height);
+}
+
+.white {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, var(--white-key) 0%, #e0e0e0 100%);
+  border: 1px solid var(--white-key-border);
+  border-radius: 0 0 6px 6px;
+  z-index: 1;
+  box-shadow: 0 4px 4px var(--key-shadow);
+  transition: transform 0.05s, background 0.1s;
+}
+
+.white.active,
+.white:active {
+  transform: translateY(3px);
+  background: var(--white-active);
+}
+
+/* =============== BLACK KEYS =============== */
+.black {
+  position: absolute;
+  top: 0;
+  left: calc(100% - (var(--black-key-width) / 2));
+  width: var(--black-key-width);
+  height: var(--black-key-height);
+  background: linear-gradient(to bottom, #333 0%, var(--black-key) 100%);
+  border: 1px solid #222;
+  border-radius: 0 0 4px 4px;
+  z-index: 5;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
+  transition: transform 0.05s, background 0.1s;
+}
+
+.black.active,
+.black:active {
+  transform: translateY(3px);
+  background: var(--black-active);
+}
+
+/* =============== KEY LABELS =============== */
+.key-label {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--key-label-color);
+  background: var(--key-label-bg);
+  padding: 2px 5px;
+  border-radius: 4px;
+  pointer-events: none;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* =============== NOTE DISPLAY =============== */
+#note-display {
+  text-align: center;
+  font-size: 1.3rem;
+  color: var(--text-color);
+  transition: color 0.3s, opacity 0.3s;
+  height: 40px; /* prevent layout shift */
+  margin-top: 15px;
+}
+
+/* =============== MAIN CONTENT SPACING =============== */
+main {
+  padding-bottom: 280px; /* prevent overlap with piano */
+}
+
+/* =============== RESPONSIVENESS =============== */
+@media (max-width: 992px) {
+  :root {
+    --white-key-width: 30px;
+    --white-key-height: 200px;
+    --black-key-width: 18px;
+    --black-key-height: 110px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --white-key-width: 24px;
+    --white-key-height: 180px;
+    --black-key-width: 14px;
+    --black-key-height: 90px;
+  }
+}
+
+@media (max-width: 576px) {
+  :root {
+    --white-key-width: 20px;
+    --white-key-height: 160px;
+    --black-key-width: 12px;
+    --black-key-height: 80px;
+  }
+
+  #piano-container {
+    padding: 10px 5px;
+  }
+
+  .theme-btn {
+    top: 10px;
+    right: 10px;
+    padding: 6px 12px;
+    font-size: 0.9rem;
+  }
+}
+
+/* =============== SONG MENU =============== */
+#song-menu {
+  text-align: center;
+  margin: 20px auto;
+  max-width: 600px;
+  background-color:rgb(90, 113, 246);
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  color: var(--text-color);
+  transition: background 0.3s, color 0.3s;
+}
+
+#song-menu h3 {
+  margin-bottom: 10px;
+  color: var(--text-color);
+}
+
+.song {
+  margin-bottom: 10px;
+}
+
+.song-title {
+  width: 100%;
+  background: var(--white-key);
+  color: var(--text-color);
+  border: none;
+  padding: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.song-title:hover {
+  background: var(--white-active);
+  transform: scale(1.02);
+}
+
+.song-content {
+  display: none;
+  background: var(--key-label-bg);
+  color: var(--key-label-color);
+  border-radius: 6px;
+  padding: 10px;
+  margin-top: 6px;
+  transition: all 0.3s ease;
+}
+
+.song-content.show {
+  display: block;
+}
+
