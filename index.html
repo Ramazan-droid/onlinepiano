@@ -1,267 +1,145 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Virtual Piano – 60 Keys</title>
-
-  <!-- Bootstrap CSS -->
-  <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-    rel="stylesheet"
-  />
-
-  <!-- Google Font -->
-  <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
-    rel="stylesheet"
-  />
-
-  <!-- Custom CSS (we’ll write this next) -->
-  <link rel="stylesheet" href="css/style.css" />
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Piano Pro - Virtual Piano</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body>
-  <nav class="navbar navbar-dark bg-dark">
-    <div class="container-fluid">
-      <a class="navbar-brand fw-bold" href="#">🎹 Virtual Piano</a>
-    </div>
-  </nav>
-  <button id="theme-toggle" class="theme-btn">🌙 Dark Mode</button>
+<body class="piano-interface" data-theme="dark">
+    <!-- Top Control Bar -->
+    <header class="control-bar">
+        <div class="container-fluid">
+            <div class="control-content">
+                <div class="brand-section">
+                    <a href="menu.html" class="back-button">
+                        <i class="fas fa-arrow-left"></i> Studio
+                    </a>
+                    <div class="brand">
+                        <i class="fas fa-piano-keyboard"></i>
+                        <span>Grand Piano Pro</span>
+                    </div>
+                </div>
 
-  
+                <!-- В control-section добавьте эту кнопку -->
+                <div class="control-section">
+                    <button id="language-toggle" class="control-btn">
+                    <i class="fas fa-globe"></i>
+                    <span>EN</span>
+                </button>
+                    <button id="theme-toggle" class="control-btn">
+                    <i class="fas fa-moon"></i>
+                    <span>Theme</span>
+                </button>
+                </div>
+            </div>
+        </div>
+    </header>
 
-  <main class="container-fluid text-center mt-4">
-    <h3 class="mb-3">Step 1 – HTML Structure (60 Keys)</h3>
+    <!-- Main Content -->
+    <main class="piano-main">
+        <div class="container-fluid">
 
-    <div id="note-display" class="text-center fw-bold fs-3 mb-3"></div>
+            <!-- Note Display -->
+            <div class="visualizer-section">
+                <div id="note-display" class="note-display">
+                    <div class="current-note">--</div>
+                    <div class="note-name">Play a note to start</div>
+                </div>
+                <div class="visualizer">
+                    <div class="visualizer-bar" id="visualizer"></div>
+                </div>
+            </div>
 
-    <div id="song-menu">
-    <h3>🎵 Song Library</h3>
+            <!-- Practice Panel -->
+            <div class="practice-panel">
+                <div class="panel-header">
+                    <h3><i class="fas fa-graduation-cap"></i> Practice Mode</h3>
+                </div>
 
-    <div class="song">
-      <button class="song-title">Twinkle Twinkle Little Star</button>
-      <div class="song-content">
-        <p>C4 C4 G4 G4 A4 A4 G4<br>
-          F4 F4 E4 E4 D4 D4 C4</p>
-      </div>
-    </div>
+                <!-- Songs Library -->
+                <div class="songs-library">
+                    <div class="library-header">
+                        <h4>Song Library</h4>
+                    </div>
 
-    <div class="song">
-      <button class="song-title">Happy Birthday</button>
-      <div class="song-content">
-        <p>C4 C4 D4 C4 F4 E4<br>
-          C4 C4 D4 C4 G4 F4</p>
-      </div>
-    </div>
+                    <div class="songs-list" id="songs-list">
+                        <!-- Songs will be loaded dynamically -->
+                    </div>
+                </div>
+                <!-- Добавьте этот блок в practice-panel после library-header -->
+                <div class="library-filters">
+                    <select id="difficulty-filter" class="filter-select">
+                        <option value="all">All Difficulties</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="easy">Easy</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+                <!-- AutoPlayer -->
+                <div class="autoplayer-panel">
+                    <div class="autoplayer-header">
+                        <h4><i class="fas fa-robot"></i> AutoPlayer</h4>
+                        <div class="song-info" id="current-song-info">
+                            No song selected
+                        </div>
+                    </div>
 
-    <div class="song">
-      <button class="song-title">Ode to Joy</button>
-      <div class="song-content">
-        <p>E4 E4 F4 G4<br>
-          G4 F4 E4 D4<br>
-          C4 C4 D4 E4<br>
-          E4 D4 D4</p>
-      </div>
-    </div>
+                    <div class="autoplayer-controls">
+                        <button id="play-btn" class="ap-btn" disabled>
+              <i class="fas fa-play"></i>
+              Play
+            </button>
+                        <button id="pause-btn" class="ap-btn" disabled>
+              <i class="fas fa-pause"></i>
+              Pause
+            </button>
+                        <button id="stop-btn" class="ap-btn" disabled>
+              <i class="fas fa-stop"></i>
+              Stop
+            </button>
+                        <button id="loop-btn" class="ap-btn">
+              <i class="fas fa-redo"></i>
+              Loop
+            </button>
+                    </div>
 
-    <div class="song">
-      <button class="song-title">Mary Had a Little Lamb</button>
-      <div class="song-content">
-        <p>E4 D4 C4 D4 E4 E4 E4<br>
-          D4 D4 D4 E4 G4 G4<br>
-          E4 D4 C4 D4 E4 E4 E4<br>
-          E4 D4 D4 E4 D4 C4</p>
-      </div>
-    </div>
+                    <div class="progress-section">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="song-progress"></div>
+                        </div>
+                        <div class="progress-time">
+                            <span id="current-time">0:00</span> /
+                            <span id="total-time">0:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-    <div class="song">
-      <button class="song-title">Jingle Bells</button>
-      <div class="song-content">
-        <p>E4 E4 E4<br>
-          E4 E4 E4<br>
-          E4 G4 C4 D4 E4<br>
-          F4 F4 F4 F4 F4 E4 E4<br>
-          E4 E4 D4 D4 E4 D4 G4</p>
-      </div>
-    </div>
+            <!-- Piano Keyboard -->
+            <section id="piano-container" class="piano-container">
+                <div class="piano-info">
+                    <div class="keyboard-help">
+                        <i class="fas fa-keyboard"></i> Use keyboard keys (1-0, Q-P, A-L, Z-M) or click piano keys
+                    </div>
+                </div>
 
-    <div class="song">
-      <button class="song-title">London Bridge</button>
-      <div class="song-content">
-        <p>E4 D4 C4 D4 E4<br>
-          E4 E4 E4<br>
-          D4 D4 D4 E4 G4<br>
-          E4 D4 C4 D4 E4</p>
-      </div>
-    </div>
+                <div id="keyboard" class="keyboard">
+                    <!-- Piano keys will be generated here by JavaScript -->
+                </div>
+            </section>
+        </div>
+    </main>
 
-    <div class="song">
-    <button class="song-title">Frère Jacques</button>
-    <div class="song-content">
-      <p>C4 D4 E4 C4<br>
-        C4 D4 E4 C4<br>
-        E4 F4 G4<br>
-        E4 F4 G4<br>
-        G4 A4 G4 F4 E4 C4<br>
-        G4 A4 G4 F4 E4 C4</p>
-    </div>
-  </div>
-
-
-
-    <!-- Piano container -->
-    <section id="piano-container" class="mx-auto" aria-label="Virtual piano keyboard">
-      <div id="keyboard" class="d-flex justify-content-center">
-        <!-- ======== OCTAVE 3 ======== -->
-        <div class="white-wrapper">
-          <div class="white" data-note="C3"></div>
-          <div class="black" data-note="Cs3"></div>
-        </div>
-        <div class="white-wrapper">
-          <div class="white" data-note="D3"></div>
-          <div class="black" data-note="Ds3"></div>
-        </div>
-        <div class="white-wrapper">
-          <div class="white" data-note="E3"></div>
-        </div>
-        <div class="white-wrapper">
-          <div class="white" data-note="F3"></div>
-          <div class="black" data-note="Fs3"></div>
-        </div>
-        <div class="white-wrapper">
-          <div class="white" data-note="G3"></div>
-          <div class="black" data-note="Gs3"></div>
-        </div>
-        <div class="white-wrapper">
-          <div class="white" data-note="A3"></div>
-          <div class="black" data-note="As3"></div>
-        </div>
-        <div class="white-wrapper">
-          <div class="white" data-note="B3"></div>
-        </div>
-
-        <!-- ======== OCTAVE 4 ======== -->
-        <div class="white-wrapper">
-          <div class="white" data-note="C4"></div>
-          <div class="black" data-note="Cs4"></div>
-        </div>
-        <div class="white-wrapper">
-          <div class="white" data-note="D4"></div>
-          <div class="black" data-note="Ds4"></div>
-        </div>
-        <div class="white-wrapper">
-          <div class="white" data-note="E4"></div>
-        </div>
-        <div class="white-wrapper">
-          <div class="white" data-note="F4"></div>
-          <div class="black" data-note="Fs4"></div>
-        </div>
-        <div class="white-wrapper">
-          <div class="white" data-note="G4"></div>
-          <div class="black" data-note="Gs4"></div>
-        </div>
-        <div class="white-wrapper">
-          <div class="white" data-note="A4"></div>
-          <div class="black" data-note="As4"></div>
-        </div>
-        <div class="white-wrapper">
-          <div class="white" data-note="B4"></div>
-        </div>
-
-        <!-- ======== OCTAVE 5 ======== -->
-        <div class="white-wrapper">
-          <div class="white" data-note="C5"></div>
-          <div class="black" data-note="Cs5"></div>
-        </div>
-        <div class="white-wrapper">
-          <div class="white" data-note="D5"></div>
-          <div class="black" data-note="Ds5"></div>
-        </div>
-        <div class="white-wrapper">
-          <div class="white" data-note="E5"></div>
-        </div>
-        <div class="white-wrapper">
-          <div class="white" data-note="F5"></div>
-          <div class="black" data-note="Fs5"></div>
-        </div>
-        <div class="white-wrapper">
-          <div class="white" data-note="G5"></div>
-          <div class="black" data-note="Gs5"></div>
-        </div>
-        <div class="white-wrapper">
-          <div class="white" data-note="A5"></div>
-          <div class="black" data-note="As5"></div>
-        </div>
-        <div class="white-wrapper">
-          <div class="white" data-note="B5"></div>
-        </div>
-
-        <!-- ======== OCTAVE 6 ======== -->
-        <div class="white-wrapper">
-          <div class="white" data-note="C6"></div>
-          <div class="black" data-note="Cs6"></div>
-        </div>
-        <div class="white-wrapper">
-          <div class="white" data-note="D6"></div>
-          <div class="black" data-note="Ds6"></div>
-        </div>
-        <div class="white-wrapper">
-          <div class="white" data-note="E6"></div>
-        </div>
-        <div class="white-wrapper">
-          <div class="white" data-note="F6"></div>
-          <div class="black" data-note="Fs6"></div>
-        </div>
-        <div class="white-wrapper">
-          <div class="white" data-note="G6"></div>
-          <div class="black" data-note="Gs6"></div>
-        </div>
-        <div class="white-wrapper">
-          <div class="white" data-note="A6"></div>
-          <div class="black" data-note="As6"></div>
-        </div>
-        <div class="white-wrapper">
-          <div class="white" data-note="B6"></div>
-        </div>
-
-        <!-- ======== OCTAVE 7 ======== -->
-        <div class="white-wrapper">
-          <div class="white" data-note="C7"></div>
-          <div class="black" data-note="Cs7"></div>
-        </div>
-        <div class="white-wrapper">
-          <div class="white" data-note="D7"></div>
-          <div class="black" data-note="Ds7"></div>
-        </div>
-        <div class="white-wrapper">
-          <div class="white" data-note="E7"></div>
-        </div>
-        <div class="white-wrapper">
-          <div class="white" data-note="F7"></div>
-          <div class="black" data-note="Fs7"></div>
-        </div>
-        <div class="white-wrapper">
-          <div class="white" data-note="G7"></div>
-          <div class="black" data-note="Gs7"></div>
-        </div>
-        <div class="white-wrapper">
-          <div class="white" data-note="A7"></div>
-          <div class="black" data-note="As7"></div>
-        </div>
-        <div class="white-wrapper">
-          <div class="white" data-note="B7"></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- jQuery -->
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <!-- Custom JS (we’ll add later) -->
-  <script src="js/script.js" defer></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/translations.js"></script>
+    <script src="js/script.js"></script>
 </body>
+
 </html>

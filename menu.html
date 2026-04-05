@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Piano Pro - Virtual Piano Experience</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .landing-page {
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1b2e 100%);
+            min-height: 100vh;
+            color: white;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.1) 0%, transparent 50%), radial-gradient(circle at 40% 40%, rgba(245, 158, 11, 0.05) 0%, transparent 50%);
+            z-index: -1;
+        }
+        
+        .landing-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(15, 15, 35, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .nav-brand i {
+            color: #6366f1;
+            font-size: 1.75rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: #a0a0c0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: white;
+        }
+        
+        .nav-cta {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero {
+            padding: 120px 0 80px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #f59e0b, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-description {
+            font-size: 1.25rem;
+            color: #a0a0c0;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 64px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #6366f1;
+            margin-bottom: 0.25rem;
+        }
+        
+        .stat-label {
+            color: #a0a0c0;
+            font-weight: 500;
+        }
+        
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+        
+        .piano-preview {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            background: linear-gradient(145deg, #2d2d4a, #1f1f35);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transform-style: preserve-3d;
+            transform: perspective(1000px) rotateX(5deg) rotateY(-10deg);
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            overflow: hidden;
+        }
+        
+        .piano-preview::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(236, 72, 153, 0.05) 50%, rgba(245, 158, 11, 0.1) 100%);
+            pointer-events: none;
+        }
+        
+        .piano-preview:hover {
+            transform: perspective(1000px) rotateX(0deg) rotateY(-5deg) translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(99, 102, 241, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+        
+        .keyboard-preview {
+            height: 120px;
+            background: linear-gradient(135deg, #1a1a2e, #252641);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .keyboard-preview::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent 0%, rgba(99, 102, 241, 0.3) 50%, transparent 100%);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+        
+        .features {
+            padding: 80px 0;
+            background: #1a1b2e;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 64px rgba(0, 0, 0, 0.3);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .feature-icon i {
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card p {
+            color: #a0a0c0;
+            line-height: 1.6;
+        }
+        
+        .songs-section {
+            padding: 80px 0;
+        }
+        
+        .songs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .song-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .song-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            border-color: #6366f1;
+        }
+        
+        .song-difficulty {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .song-difficulty.easy {
+            background: #10b981;
+            color: white;
+        }
+        
+        .song-difficulty.intermediate {
+            background: #f59e0b;
+            color: white;
+        }
+        
+        .song-difficulty.advanced {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .song-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .song-card p {
+            color: #a0a0c0;
+            font-size: 0.9rem;
+        }
+        
+        .cta-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            text-align: center;
+        }
+        
+        .cta-content h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-content p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .btn-primary.large {
+            padding: 1.25rem 3rem;
+            font-size: 1.25rem;
+        }
+        
+        .landing-footer {
+            background: #252641;
+            padding: 3rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .footer-links a {
+            color: #a0a0c0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .footer-copy {
+            color: #6b6b8b;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .hero-stats {
+                justify-content: center;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="landing-page">
+    <!-- Animated Background -->
+    <div class="animated-bg"></div>
+
+    <!-- Navigation -->
+    <nav class="landing-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-piano-keyboard"></i>
+                <span>Grand Piano Pro</span>
+            </div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#songs">Songs</a>
+                <a href="#about">About</a>
+                <button class="nav-cta" onclick="window.location.href='index.html'">
+          Start Playing <i class="fas fa-arrow-right"></i>
+        </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">Experience</span>
+                    <br>Professional Piano
+                    <br>In Your Browser
+                </h1>
+                <p class="hero-description">
+                    Play, learn, and create beautiful music with our advanced virtual piano. Featuring 60-key realism, professional sound quality, and interactive learning tools.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="window.location.href='index.html'">
+            <i class="fas fa-play"></i>
+            Start Playing Free
+          </button>
+                    <button class="btn-secondary" onclick="scrollToFeatures()">
+            <i class="fas fa-info-circle"></i>
+            Learn More
+          </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">60</div>
+                        <div class="stat-label">Keys</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">24</div>
+                        <div class="stat-label">Songs</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">∞</div>
+                        <div class="stat-label">Creativity</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Замените существующий блок hero-visual на этот -->
+            <div class="hero-visual">
+                <div class="piano-preview">
+                    <!-- Индикатор статуса -->
+                    <div class="status-indicator">
+                        <div class="status-dot"></div>
+                        <span class="status-text">Live Demo</span>
+                    </div>
+
+                    <!-- Клавиатура превью -->
+                    <div class="keyboard-preview">
+                        <div class="preview-keys" id="preview-keys">
+                            <!-- Клавиши будут сгенерированы JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Professional Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3>High-Quality Sound</h3>
+                    <p>Studio-grade piano samples with realistic resonance and sustain effects.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Learn & Practice</h3>
+                    <p>Interactive lessons, song tutorials, and real-time feedback on your playing.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-sliders-h"></i>
+                    </div>
+                    <h3>Customizable</h3>
+                    <p>Adjust tempo, key sensitivity, and sound preferences to match your style.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h3>Record & Export</h3>
+                    <p>Record your performances and export them as MIDI or audio files.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Songs Section -->
+    <section id="songs" class="songs-section">
+        <div class="container">
+            <h2 class="section-title">Learn Popular Songs</h2>
+            <div class="songs-grid">
+                <div class="song-card">
+                    <div class="song-difficulty easy">Easy</div>
+                    <h3>Twinkle Twinkle</h3>
+                    <p>Traditional · Beginner</p>
+                </div>
+                <div class="song-card">
+                    <div class="song-difficulty easy">Easy</div>
+                    <h3>Happy Birthday</h3>
+                    <p>Traditional · Beginner</p>
+                </div>
+                <div class="song-card">
+                    <div class="song-difficulty easy">Easy</div>
+                    <h3>Ode to Joy</h3>
+                    <p>Beethoven · Easy</p>
+                </div>
+                <div class="song-card">
+                    <div class="song-difficulty intermediate">Intermediate</div>
+                    <h3>Für Elise</h3>
+                    <p>Beethoven · Intermediate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Start Your Musical Journey?</h2>
+                <p>Join thousands of musicians learning and creating with our virtual piano.</p>
+                <button class="btn-primary large" onclick="window.location.href='index.html'">
+          <i class="fas fa-piano-keyboard"></i>
+          Launch Piano Studio
+        </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fas fa-piano-keyboard"></i>
+                    <span>Grand Piano Pro</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Support</a>
+                </div>
+                <div class="footer-copy">
+                    &copy; 2024 Grand Piano Pro. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function scrollToFeatures() {
+            document.getElementById('features').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            const bg = document.querySelector('.animated-bg');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+
+            bg.style.backgroundPosition = `${x * 100}% ${y * 100}%`;
+        });
+    </script>
+    <script>
+        // Translation system for landing page
+        const translations = {
+            en: {
+                // Navigation & General
+                "app.title": "Grand Piano Pro",
+                "back.to.studio": "Back to Studio",
+                "theme": "Theme",
+                "language": "Language",
+
+                // Note Display
+                "play.note.start": "Play a note to start",
+                "current.note": "Current Note",
+
+                // Practice Panel
+                "practice.mode": "Practice Mode",
+                "song.library": "Song Library",
+                "all.difficulties": "All Difficulties",
+                "beginner": "Beginner",
+                "easy": "Easy",
+                "intermediate": "Intermediate",
+                "advanced": "Advanced",
+
+                // AutoPlayer
+                "autoplayer": "AutoPlayer",
+                "no.song.selected": "No song selected",
+                "play": "Play",
+                "pause": "Pause",
+                "stop": "Stop",
+                "loop": "Loop",
+                "looping": "Looping",
+
+                // Keyboard Help
+                "keyboard.help": "Use keyboard keys (1-0, Q-P, A-L, Z-M, F1-F12) or click piano keys",
+
+                // Song Info
+                "by": "by",
+                "duration": "duration",
+                "select": "Select",
+
+                // Landing Page
+                "experience": "Experience",
+                "professional.piano": "Professional Piano",
+                "in.your.browser": "In Your Browser",
+                "landing.description": "Play, learn, and create beautiful music with our advanced virtual piano. Featuring 60-key realism, professional sound quality, and interactive learning tools.",
+                "start.playing.free": "Start Playing Free",
+                "learn.more": "Learn More",
+                "keys": "Keys",
+                "songs": "Songs",
+                "creativity": "Creativity",
+
+                // Features
+                "professional.features": "Professional Features",
+                "high.quality.sound": "High-Quality Sound",
+                "sound.description": "Studio-grade piano samples with realistic resonance and sustain effects.",
+                "learn.practice": "Learn & Practice",
+                "learn.description": "Interactive lessons, song tutorials, and real-time feedback on your playing.",
+                "customizable": "Customizable",
+                "customizable.description": "Adjust tempo, key sensitivity, and sound preferences to match your style.",
+                "record.export": "Record & Export",
+                "record.description": "Record your performances and export them as MIDI or audio files.",
+
+                // Songs Section
+                "learn.popular.songs": "Learn Popular Songs",
+
+                // CTA Section
+                "ready.start.journey": "Ready to Start Your Musical Journey?",
+                "join.thousands": "Join thousands of musicians learning and creating with our virtual piano.",
+                "launch.piano.studio": "Launch Piano Studio",
+
+                // Footer
+                "privacy.policy": "Privacy Policy",
+                "terms.service": "Terms of Service",
+                "support": "Support",
+                "rights.reserved": "All rights reserved"
+            },
+
+            ru: {
+                // Navigation & General
+                "app.title": "Grand Piano Pro",
+                "back.to.studio": "В Студию",
+                "theme": "Тема",
+                "language": "Язык",
+
+                // Note Display
+                "play.note.start": "Нажмите ноту для начала",
+                "current.note": "Текущая Нота",
+
+                // Practice Panel
+                "practice.mode": "Режим Практики",
+                "song.library": "Библиотека Песен",
+                "all.difficulties": "Все Сложности",
+                "beginner": "Начинающий",
+                "easy": "Легкий",
+                "intermediate": "Средний",
+                "advanced": "Продвинутый",
+
+                // AutoPlayer
+                "autoplayer": "АвтоПлеер",
+                "no.song.selected": "Песня не выбрана",
+                "play": "Играть",
+                "pause": "Пауза",
+                "stop": "Стоп",
+                "loop": "Повтор",
+                "looping": "Повторяется",
+
+                // Keyboard Help
+                "keyboard.help": "Используйте клавиши (1-0, Q-P, A-L, Z-M, F1-F12) или кликайте по клавишам пианино",
+
+                // Song Info
+                "by": "автор",
+                "duration": "длительность",
+                "select": "Выбрать",
+
+                // Landing Page
+                "experience": "Почувствуйте",
+                "professional.piano": "Профессиональное Пианино",
+                "in.your.browser": "В Вашем Браузере",
+                "landing.description": "Играйте, учитесь и создавайте красивую музыку с нашим продвинутым виртуальным пианино. Реалистичные 60 клавиш, профессиональное качество звука и интерактивные обучающие инструменты.",
+                "start.playing.free": "Начать Бесплатно",
+                "learn.more": "Узнать Больше",
+                "keys": "Клавиш",
+                "songs": "Песен",
+                "creativity": "Творчество",
+
+                // Features
+                "professional.features": "Профессиональные Возможности",
+                "high.quality.sound": "Высококачественный Звук",
+                "sound.description": "Студийные семплы пианино с реалистичным резонансом и сустейном.",
+                "learn.practice": "Обучение и Практика",
+                "learn.description": "Интерактивные уроки, обучающие песни и обратная связь в реальном времени.",
+                "customizable": "Настраиваемый",
+                "customizable.description": "Настройте темп, чувствительность клавиш и звуковые предпочтения под ваш стиль.",
+                "record.export": "Запись и Экспорт",
+                "record.description": "Записывайте свои выступления и экспортируйте их в MIDI или аудио файлы.",
+
+                // Songs Section
+                "learn.popular.songs": "Изучайте Популярные Песни",
+
+                // CTA Section
+                "ready.start.journey": "Готовы Начать Музыкальное Путешествие?",
+                "join.thousands": "Присоединяйтесь к тысячам музыкантов, обучающихся и создающих с нашим виртуальным пианино.",
+                "launch.piano.studio": "Запустить Студию Пианино",
+
+                // Footer
+                "privacy.policy": "Политика Конфиденциальности",
+                "terms.service": "Условия Использования",
+                "support": "Поддержка",
+                "rights.reserved": "Все права защищены"
+            },
+
+            kz: {
+                // Navigation & General
+                "app.title": "Grand Piano Pro",
+                "back.to.studio": "Студияға қайту",
+                "theme": "Тема",
+                "language": "Тіл",
+
+                // Note Display
+                "play.note.start": "Бастау үшін нота басыңыз",
+                "current.note": "Ағымдағы Нота",
+
+                // Practice Panel
+                "practice.mode": "Жаттығу Режимі",
+                "song.library": "Әндер Қоры",
+                "all.difficulties": "Барлық Қиындықтар",
+                "beginner": "Бастаушы",
+                "easy": "Оңай",
+                "intermediate": "Орташа",
+                "advanced": "Күрделі",
+
+                // AutoPlayer
+                "autoplayer": "АвтоОйнатқыш",
+                "no.song.selected": "Ән таңдалмаған",
+                "play": "Ойнату",
+                "pause": "Күту",
+                "stop": "Тоқтату",
+                "loop": "Қайталау",
+                "looping": "Қайталанып жатыр",
+
+                // Keyboard Help
+                "keyboard.help": "Пернелерді (1-0, Q-P, A-L, Z-M, F1-F12) пайдаланыңыз немесе пианино пернелерін басыңыз",
+
+                // Song Info
+                "by": "авторы",
+                "duration": "ұзақтығы",
+                "select": "Таңдау",
+
+                // Landing Page
+                "experience": "Сезініңіз",
+                "professional.piano": "Кәсіби Пианино",
+                "in.your.browser": "Сіздің Браузеріңізде",
+                "landing.description": "Біздің жетілдірілген виртуалды пианиномен әдемі музыка ойнаңыз, үйреніңіз және жасаңыз. Шынайы 60 перне, кәсіби дыбыс сапасы және интерактивті оқыту құралдары.",
+                "start.playing.free": "Тегін Ойнауды Бастау",
+                "learn.more": "Көбірек Білу",
+                "keys": "Перне",
+                "songs": "Ән",
+                "creativity": "Шығармашылық",
+
+                // Features
+                "professional.features": "Кәсіби Мүмкіндіктер",
+                "high.quality.sound": "Жоғары Сапалы Дыбыс",
+                "sound.description": "Студиялық пианино үлгілері шынайы резонанс және сустейн әсерлерімен.",
+                "learn.practice": "Оқу және Жаттығу",
+                "learn.description": "Интерактивті сабақтар, әндерді үйрету және нақты уақытта кері байланыс.",
+                "customizable": "Баптауға Болатын",
+                "customizable.description": "Темп, перне сезімталдығы және дыбыс параметрлерін өз стиліңізге сәйкес баптаңыз.",
+                "record.export": "Жазу және Экспорт",
+                "record.description": "Өнер көрсетілімдеріңізді жазып, оларды MIDI немесе аудио файлдары ретінде экспорттаңыз.",
+
+                // Songs Section
+                "learn.popular.songs": "Танымал Әндерді Үйреніңіз",
+
+                // CTA Section
+                "ready.start.journey": "Музыкалық Саяхатыңызды Бастауға Дайынсыз ба?",
+                "join.thousands": "Біздің виртуалды пианиномен үйренетін және жасайтын мыңдаған музыканттарға қосылыңыз.",
+                "launch.piano.studio": "Пианино Студиясын Іске Қосу",
+
+                // Footer
+                "privacy.policy": "Құпиялылық Саясаты",
+                "terms.service": "Қызмет Көрсету Шарттары",
+                "support": "Қолдау",
+                "rights.reserved": "Барлық құқықтар қорғалған"
+            }
+        };
+
+        let currentLang = localStorage.getItem('language') || 'en';
+
+        function t(key) {
+            return translations[currentLang][key] || translations['en'][key] || key;
+        }
+
+        function applyLandingTranslations() {
+            // Navigation
+            document.querySelector('.nav-brand span').textContent = t('app.title');
+            document.querySelectorAll('.nav-links a')[0].textContent = t('professional.features');
+            document.querySelectorAll('.nav-links a')[1].textContent = t('song.library');
+            document.querySelectorAll('.nav-links a')[2].textContent = t('support');
+            document.querySelector('.nav-cta').innerHTML = `${t('start.playing.free')} <i class="fas fa-arrow-right"></i>`;
+
+            // Hero Section
+            document.querySelector('.hero-title').innerHTML = `
+      <span class="gradient-text">${t('experience')}</span>
+      <br>${t('professional.piano')}
+      <br>${t('in.your.browser')}
+    `;
+            document.querySelector('.hero-description').textContent = t('landing.description');
+            document.querySelector('.btn-primary').innerHTML = `<i class="fas fa-play"></i> ${t('start.playing.free')}`;
+            document.querySelector('.btn-secondary').innerHTML = `<i class="fas fa-info-circle"></i> ${t('learn.more')}`;
+            document.querySelectorAll('.stat-label')[0].textContent = t('keys');
+            document.querySelectorAll('.stat-label')[1].textContent = t('songs');
+            document.querySelectorAll('.stat-label')[2].textContent = t('creativity');
+
+            // Features Section
+            document.querySelector('.section-title').textContent = t('professional.features');
+            document.querySelectorAll('.feature-card h3')[0].textContent = t('high.quality.sound');
+            document.querySelectorAll('.feature-card p')[0].textContent = t('sound.description');
+            document.querySelectorAll('.feature-card h3')[1].textContent = t('learn.practice');
+            document.querySelectorAll('.feature-card p')[1].textContent = t('learn.description');
+            document.querySelectorAll('.feature-card h3')[2].textContent = t('customizable');
+            document.querySelectorAll('.feature-card p')[2].textContent = t('customizable.description');
+            document.querySelectorAll('.feature-card h3')[3].textContent = t('record.export');
+            document.querySelectorAll('.feature-card p')[3].textContent = t('record.description');
+
+            // Songs Section
+            document.querySelectorAll('.section-title')[1].textContent = t('learn.popular.songs');
+
+            // CTA Section
+            document.querySelector('.cta-content h2').textContent = t('ready.start.journey');
+            document.querySelector('.cta-content p').textContent = t('join.thousands');
+            document.querySelector('.btn-primary.large').innerHTML = `<i class="fas fa-piano-keyboard"></i> ${t('launch.piano.studio')}`;
+
+            // Footer
+            document.querySelectorAll('.footer-links a')[0].textContent = t('privacy.policy');
+            document.querySelectorAll('.footer-links a')[1].textContent = t('terms.service');
+            document.querySelectorAll('.footer-links a')[2].textContent = t('support');
+            document.querySelector('.footer-copy').textContent = `© 2024 Grand Piano Pro. ${t('rights.reserved')}`;
+        }
+
+        // Language toggle for landing page
+        function initLandingLanguage() {
+            const lang = localStorage.getItem('language') || 'en';
+            currentLang = lang;
+            applyLandingTranslations();
+
+            // Add language switcher to landing page
+            const navLinks = document.querySelector('.nav-links');
+            const langButton = document.createElement('button');
+            langButton.className = 'nav-lang-btn';
+            langButton.innerHTML = `<i class="fas fa-globe"></i> ${lang.toUpperCase()}`;
+            langButton.onclick = toggleLandingLanguage;
+
+            navLinks.insertBefore(langButton, navLinks.querySelector('.nav-cta'));
+        }
+
+        function toggleLandingLanguage() {
+            const languages = ['en', 'ru', 'kz'];
+            const currentIndex = languages.indexOf(currentLang);
+            const nextIndex = (currentIndex + 1) % languages.length;
+            currentLang = languages[nextIndex];
+            localStorage.setItem('language', currentLang);
+            applyLandingTranslations();
+
+            // Update button text
+            document.querySelector('.nav-lang-btn').innerHTML = `<i class="fas fa-globe"></i> ${currentLang.toUpperCase()}`;
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', initLandingLanguage);
+    </script>
+</body>
+
+</html>

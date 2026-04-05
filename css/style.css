@@ -1,285 +1,763 @@
-/* =============== GLOBAL STYLES =============== */
-html, body {
-  height: 100%;
+/* =============== GLOBAL VARIABLES =============== */
+
+:root {
+    /* Colors */
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --secondary: #f59e0b;
+    --accent: #ec4899;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --error: #ef4444;
+    /* Backgrounds */
+    --bg-primary: #0f0f23;
+    --bg-secondary: #1a1b2e;
+    --bg-tertiary: #252641;
+    --bg-card: rgba(255, 255, 255, 0.05);
+    /* Text */
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0c0;
+    --text-muted: #6b6b8b;
+    /* Piano */
+    --white-key: #ffffff;
+    --white-key-active: #ffd65b;
+    --black-key: #000000;
+    --black-key-active: #666666;
+    --key-shadow: rgba(0, 0, 0, 0.4);
+    --white-key-border: #999;
+    --key-label-bg: rgba(0, 0, 0, 0.3);
+    --key-label-color: #ffffff;
+    /* Key Sizes */
+    --white-key-width: 40px;
+    --white-key-height: 240px;
+    --black-key-width: 24px;
+    --black-key-height: 140px;
 }
 
+
+/* Light Theme */
+
+[data-theme="light"] {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --bg-tertiary: #f1f5f9;
+    --bg-card: rgba(0, 0, 0, 0.03);
+    --text-primary: #1e293b;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --white-key: #f8fafc;
+    --white-key-active: #e2e8f0;
+    --black-key: #1e293b;
+    --black-key-active: #334155;
+    --key-label-bg: rgba(255, 255, 255, 0.7);
+    --key-label-color: #333333;
+}
+
+
+/* =============== RESET & BASE STYLES =============== */
 
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-:root {
-  /* 🎨 Light Mode */
-  --bg-color: #f5f5f5;
-  --text-color: #222;
-  --piano-bg: #222;
-  --white-key: #fff;
-  --white-key-border: #999;
-  --black-key: #000;
-  --key-shadow: rgba(0, 0, 0, 0.4);
-  --white-active: #ffd65b;
-  --black-active: #666;
-  --key-label-bg: rgba(255, 255, 255, 0.7);
-  --key-label-color: #333;
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
 }
 
-/* 🌙 Dark Mode Theme */
-body.dark-mode {
-  --bg-color: #111;
-  --text-color: #eee;
-  --piano-bg: #333;
-  --white-key: #ccc;
-  --white-key-border: #666;
-  --black-key: #111;
-  --key-shadow: rgba(0, 0, 0, 0.8);
-  --white-active: #ffb84d;
-  --black-active: #888;
-  --key-label-bg: rgba(0, 0, 0, 0.6);
-  --key-label-color: #fff;
-}
-
-/* =============== BODY =============== */
 body {
-  font-family: "Poppins", sans-serif;
-  background: var(--bg-color);
-  color: var(--text-color);
-  transition: background 0.3s, color 0.3s;
-  overflow-x: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* =============== THEME TOGGLE BUTTON =============== */
-.theme-btn {
-  position: fixed;
-  top: 15px;
-  right: 15px;
-  padding: 8px 16px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  background: #ddd;
-  color: #222;
-  font-weight: 600;
-  transition: background 0.3s, color 0.3s, transform 0.2s;
-  z-index: 2000;
+
+/* =============== CONTROL BAR =============== */
+
+.control-bar {
+    background: var(--bg-secondary);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
-.theme-btn:hover {
-  transform: scale(1.05);
+.control-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
 }
 
-body.dark-mode .theme-btn {
-  background: #333;
-  color: #fff;
+.brand-section {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
 }
+
+.back-button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.back-button:hover {
+    color: var(--text-primary);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.brand i {
+    color: var(--primary);
+    font-size: 1.25rem;
+}
+
+.control-section {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.control-btn {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+}
+
+.control-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+}
+
+
+/* =============== MAIN CONTENT =============== */
+
+.piano-main {
+    min-height: calc(100vh - 80px);
+    padding: 2rem 0;
+}
+
+.container-fluid {
+    padding: 0 2rem;
+}
+
+
+/* =============== VISUALIZER SECTION =============== */
+
+.visualizer-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.note-display {
+    text-align: center;
+}
+
+.current-note {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    min-height: 60px;
+}
+
+.note-name {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.visualizer {
+    flex: 1;
+    max-width: 400px;
+    height: 60px;
+    background: var(--bg-card);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.visualizer-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    width: 0%;
+    transition: width 0.1s ease;
+}
+
+
+/* =============== PRACTICE PANEL =============== */
+
+.practice-panel {
+    background: var(--bg-secondary);
+    margin: 0 0 2rem 0;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.panel-header {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.panel-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+
+/* =============== SONGS LIBRARY =============== */
+
+.songs-library {
+    padding: 2rem;
+}
+
+.library-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.library-header h4 {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.songs-list {
+    display: grid;
+    gap: 1rem;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.song-item {
+    background: var(--bg-card);
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.song-item:hover {
+    border-color: var(--primary);
+    transform: translateX(4px);
+}
+
+.song-item.active {
+    border-color: var(--primary);
+    background: rgba(99, 102, 241, 0.1);
+}
+
+.song-info h5 {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.song-info p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.song-meta {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.song-duration {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.select-song-btn {
+    background: var(--primary);
+    border: none;
+    color: white;
+    padding: 0.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.select-song-btn:hover {
+    background: var(--primary-dark);
+    transform: scale(1.05);
+}
+
+
+/* =============== AUTOPLAYER PANEL =============== */
+
+.autoplayer-panel {
+    padding: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.autoplayer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.autoplayer-header h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.song-info {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.autoplayer-controls {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.ap-btn {
+    flex: 1;
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-weight: 500;
+}
+
+.ap-btn:hover:not(:disabled) {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.ap-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.progress-section {
+    background: var(--bg-card);
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 3px;
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+.progress-time {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
 
 /* =============== PIANO CONTAINER =============== */
-#piano-container {
-  position: fixed;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--piano-bg);
-  border-radius: 12px 12px 0 0;
-  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.5);
-  padding: 20px 10px;
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  z-index: 1000;
-  transition: background 0.3s;
+
+.piano-container {
+    background: var(--bg-tertiary);
+    padding: 2rem;
+    border-radius: 20px;
+    margin: 0 0 2rem 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* =============== KEYBOARD LAYOUT =============== */
-#keyboard {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  height: 260px;
-  overflow: hidden;
+.piano-info {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.5rem;
 }
 
-/* =============== KEY SIZE VARIABLES =============== */
-:root {
-  --white-key-width: 40px;
-  --white-key-height: 240px;
-  --black-key-width: 24px;
-  --black-key-height: 140px;
+.keyboard-help {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    background: var(--bg-card);
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* =============== WHITE KEYS =============== */
+
+/* =============== KEYBOARD STYLES =============== */
+
+.keyboard {
+    position: relative;
+    height: 300px;
+    background: linear-gradient(135deg, #1a1a2e, #252641);
+    border-radius: 16px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    display: flex;
+    justify-content: center;
+    white-space: nowrap;
+}
+
 .white-wrapper {
-  position: relative;
-  display: inline-block;
-  width: var(--white-key-width);
-  height: var(--white-key-height);
+    position: relative;
+    display: inline-block;
+    width: var(--white-key-width);
+    height: var(--white-key-height);
 }
 
-.white {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(to bottom, var(--white-key) 0%, #e0e0e0 100%);
-  border: 1px solid var(--white-key-border);
-  border-radius: 0 0 6px 6px;
-  z-index: 1;
-  box-shadow: 0 4px 4px var(--key-shadow);
-  transition: transform 0.05s, background 0.1s;
+.white-key {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--white-key) 0%, #e0e0e0 100%);
+    border: 1px solid var(--white-key-border);
+    border-radius: 0 0 6px 6px;
+    z-index: 1;
+    box-shadow: 0 4px 4px var(--key-shadow);
+    transition: all 0.1s ease;
+    cursor: pointer;
 }
 
-.white.active,
-.white:active {
-  transform: translateY(3px);
-  background: var(--white-active);
+.white-key.active {
+    background: linear-gradient(to bottom, var(--white-key-active) 0%, #ffb84d 100%);
+    transform: translateY(3px);
 }
 
-/* =============== BLACK KEYS =============== */
-.black {
-  position: absolute;
-  top: 0;
-  left: calc(100% - (var(--black-key-width) / 2));
-  width: var(--black-key-width);
-  height: var(--black-key-height);
-  background: linear-gradient(to bottom, #333 0%, var(--black-key) 100%);
-  border: 1px solid #222;
-  border-radius: 0 0 4px 4px;
-  z-index: 5;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
-  transition: transform 0.05s, background 0.1s;
+.black-key {
+    position: absolute;
+    top: 0;
+    left: calc(100% - (var(--black-key-width) / 2));
+    width: var(--black-key-width);
+    height: var(--black-key-height);
+    background: linear-gradient(to bottom, #333 0%, var(--black-key) 100%);
+    border: 1px solid #222;
+    border-radius: 0 0 4px 4px;
+    z-index: 5;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
+    transition: all 0.1s ease;
+    cursor: pointer;
 }
 
-.black.active,
-.black:active {
-  transform: translateY(3px);
-  background: var(--black-active);
+.black-key.active {
+    background: linear-gradient(to bottom, var(--black-key-active) 0%, #888 100%);
+    transform: translateY(3px);
 }
 
-/* =============== KEY LABELS =============== */
 .key-label {
-  position: absolute;
-  bottom: 6px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--key-label-color);
-  background: var(--key-label-bg);
-  padding: 2px 5px;
-  border-radius: 4px;
-  pointer-events: none;
-  transition: background 0.3s, color 0.3s;
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--key-label-color);
+    background: var(--key-label-bg);
+    padding: 2px 4px;
+    border-radius: 3px;
+    pointer-events: none;
+    z-index: 10;
 }
 
-/* =============== NOTE DISPLAY =============== */
-#note-display {
-  text-align: center;
-  font-size: 1.3rem;
-  color: var(--text-color);
-  transition: color 0.3s, opacity 0.3s;
-  height: 40px; /* prevent layout shift */
-  margin-top: 15px;
-}
 
-/* =============== MAIN CONTENT SPACING =============== */
-main {
-  padding-bottom: 280px; /* prevent overlap with piano */
-}
-
-/* =============== RESPONSIVENESS =============== */
-@media (max-width: 992px) {
-  :root {
-    --white-key-width: 30px;
-    --white-key-height: 200px;
-    --black-key-width: 18px;
-    --black-key-height: 110px;
-  }
-}
+/* =============== RESPONSIVE DESIGN =============== */
 
 @media (max-width: 768px) {
-  :root {
-    --white-key-width: 24px;
-    --white-key-height: 180px;
-    --black-key-width: 14px;
-    --black-key-height: 90px;
-  }
+    .control-content {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .visualizer-section {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    .autoplayer-controls {
+        flex-direction: column;
+    }
+     :root {
+        --white-key-width: 30px;
+        --white-key-height: 200px;
+        --black-key-width: 18px;
+        --black-key-height: 110px;
+    }
 }
 
 @media (max-width: 576px) {
-  :root {
-    --white-key-width: 20px;
-    --white-key-height: 160px;
-    --black-key-width: 12px;
-    --black-key-height: 80px;
-  }
+    .container-fluid {
+        padding: 0 1rem;
+    }
+    .control-content {
+        padding: 0 1rem;
+    }
+     :root {
+        --white-key-width: 25px;
+        --white-key-height: 180px;
+        --black-key-width: 15px;
+        --black-key-height: 100px;
+    }
+    .current-note {
+        font-size: 2.5rem;
+    }
+}
 
-  #piano-container {
-    padding: 10px 5px;
-  }
 
-  .theme-btn {
-    top: 10px;
-    right: 10px;
-    padding: 6px 12px;
+/* =============== SCROLLBAR STYLING =============== */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-card);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}
+
+
+/* =============== KEY LABELS =============== */
+
+.key-label {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--key-label-color);
+    background: var(--key-label-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    pointer-events: none;
+    z-index: 10;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+
+/* =============== FILTERS =============== */
+
+.library-filters {
+    margin-bottom: 1rem;
+}
+
+.filter-select {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
     font-size: 0.9rem;
-  }
 }
 
-/* =============== SONG MENU =============== */
-#song-menu {
-  text-align: center;
-  margin: 20px auto;
-  max-width: 600px;
-  background-color:rgb(90, 113, 246);
-  border-radius: 10px;
-  padding: 15px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-  color: var(--text-color);
-  transition: background 0.3s, color 0.3s;
+.filter-select:focus {
+    outline: none;
+    border-color: var(--primary);
 }
 
-#song-menu h3 {
-  margin-bottom: 10px;
-  color: var(--text-color);
+
+/* =============== DIFFICULTY BADGES =============== */
+
+.difficulty-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
 }
 
-.song {
-  margin-bottom: 10px;
+.difficulty-badge.beginner {
+    background: var(--success);
+    color: white;
 }
 
-.song-title {
-  width: 100%;
-  background: var(--white-key);
-  color: var(--text-color);
-  border: none;
-  padding: 10px;
-  font-size: 1rem;
-  font-weight: 600;
-  border-radius: 6px;
-  cursor: pointer;
-  text-align: left;
-  transition: background 0.3s, transform 0.2s;
+.difficulty-badge.easy {
+    background: #3b82f6;
+    color: white;
 }
 
-.song-title:hover {
-  background: var(--white-active);
-  transform: scale(1.02);
+.difficulty-badge.intermediate {
+    background: var(--warning);
+    color: white;
 }
 
-.song-content {
-  display: none;
-  background: var(--key-label-bg);
-  color: var(--key-label-color);
-  border-radius: 6px;
-  padding: 10px;
-  margin-top: 6px;
-  transition: all 0.3s ease;
+.difficulty-badge.advanced {
+    background: var(--error);
+    color: white;
 }
 
-.song-content.show {
-  display: block;
+.song-composer {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin: 0 0.5rem;
 }
 
+
+/* =============== LOOP BUTTON =============== */
+
+.ap-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+
+/* =============== KEYBOARD HELP =============== */
+
+.keyboard-help {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    background: var(--bg-card);
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.key-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--bg-card);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.shortcut-group {
+    text-align: center;
+}
+
+.shortcut-group h5 {
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+}
+
+.shortcut-keys {
+    display: flex;
+    gap: 0.25rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.key-shortcut {
+    background: var(--primary);
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    min-width: 20px;
+    text-align: center;
+}
+
+
+/* =============== LANGUAGE SWITCHER =============== */
+
+.control-btn#language-toggle {
+    background: var(--primary);
+    color: white;
+}
+
+.nav-lang-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #a0a0c0;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-lang-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
